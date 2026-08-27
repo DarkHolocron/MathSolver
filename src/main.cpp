@@ -48,6 +48,15 @@ unsigned long timer = 0;
 unsigned long timer_sqrt = 0;
 unsigned long timer_quad = 0;
 
+
+bool upClick;
+bool upStep;
+bool downClick;
+bool downStep;
+bool okClick;
+bool backClick;
+
+
 const char *menu[ITEMS] = {
     " Quad",
     " Power",
@@ -374,6 +383,26 @@ enum QuadFuncMenu2 {
     QUAD_FUNC_MENU2_FIND_Y
 };
 
+void editNumber(int &value){
+    if (upClick){ 
+        value++;
+        draw_num(value);
+    }
+    if (upStep){        
+        value += 5;
+        draw_num(value);
+    }
+    if (downClick){
+        value--;
+        draw_num(value);
+    }
+    if (downStep){
+        value -= 5;
+        draw_num(value);
+    }
+
+}
+
 void setup()
 {
     Wire.setSDA(8);
@@ -407,12 +436,12 @@ void loop()
     ok.tick();
     back.tick();
 
-    bool upClick = up.isClick();
-    bool upStep = up.isStep();
-    bool downClick = down.isClick();
-    bool downStep = down.isStep();
-    bool okClick = ok.isClick();
-    bool backClick = back.isClick();
+    upClick = up.isClick();
+    upStep = up.isStep();
+    downClick = down.isClick();
+    downStep = down.isStep();
+    okClick = ok.isClick();
+    backClick = back.isClick();
     if (backClick){
 
     state_all = MAIN_MENU;
@@ -546,26 +575,7 @@ void loop()
             }
             break;
         case QUAD_EQUATION_INPUT_A:
-            if (upClick)
-            {
-                a++;
-                draw_num(a);
-            }
-            if (upStep)
-            {
-                a += 5;
-                draw_num(a);
-            }
-            if (downClick)
-            {
-                a--;
-                draw_num(a);
-            }
-            if (downStep)
-            {
-                a -= 5;
-                draw_num(a);
-            }
+            editNumber(a);
             if (okClick)
             {
                 state = QUAD_EQUATION_WAIT_B_INPUT;
@@ -582,26 +592,7 @@ void loop()
             }
             break;
         case QUAD_EQUATION_INPUT_B:
-            if (upClick)
-            {
-                b++;
-                draw_num(b);
-            }
-            if (upStep)
-            {
-                b += 5;
-                draw_num(b);
-            }
-            if (downClick)
-            {
-                b--;
-                draw_num(b);
-            }
-            if (downStep)
-            {
-                b -= 5;
-                draw_num(b);
-            }
+	    editNumber(b);
             if (okClick)
             {
                 state = QUAD_EQUATION_WAIT_C_INPUT;
@@ -618,26 +609,7 @@ void loop()
             }
             break;
         case QUAD_EQUATION_INPUT_C:
-            if (upClick)
-            {
-                c++;
-                draw_num(c);
-            }
-            if (upStep)
-            {
-                c += 5;
-                draw_num(c);
-            }
-            if (downClick)
-            {
-                c--;
-                draw_num(c);
-            }
-            if (downStep)
-            {
-                c -= 5;
-                draw_num(c);
-            }
+	    editNumber(c);
             if (okClick)
             {
                 state = QUAD_EQUATION_CALCULATE;
@@ -679,26 +651,7 @@ void loop()
                 break;
             }
         case POWER_INPUT_NUM:
-            if (upClick)
-            {
-                num++;
-                draw_num(num);
-            }
-            if (upStep)
-            {
-                num += 5;
-                draw_num(num);
-            }
-            if (downClick)
-            {
-                num--;
-                draw_num(num);
-            }
-            if (downStep)
-            {
-                num -= 5;
-                draw_num(num);
-            }
+	    editNumber(num);
             if (okClick)
             {
                 state_power = POWER_WAIT_POWER_INPUT;
@@ -724,29 +677,7 @@ void loop()
             }
             break;
         case POWER_INPUT_POWER:
-            if (upClick)
-            {
-                power++;
-                draw_num(power);
-            }
-            if (upStep)
-            {
-                power += 5;
-                draw_num(power);
-
-            }
-            if (downClick)
-            {
-                power--;
-                draw_num(power);
-                
-            }
-            if (downStep)
-            {
-                power -= 5;
-                draw_num(power);
-                
-            }
+	    editNumber(power);
             if (okClick)
             {
                 state_power = POWER_SHOW_RESULT;
@@ -882,26 +813,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_K:
-            if (upClick)
-            {
-                k++;
-                draw_num(k);
-            }
-            if (upStep)
-            {
-                k += 5;
-                draw_num(k);
-            }
-            if (downClick)
-            {
-                k--;
-                draw_num(k);
-            }
-            if (downStep)
-            {
-                k -= 5;
-                draw_num(k);
-            }
+	    editNumber(k);
             if (okClick)
             {
                 state_linear = LINEAR_FUNC_WAIT_B_INPUT;
@@ -918,26 +830,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_B:
-            if (upClick)
-            {
-                B++;
-                draw_num(B);
-            }
-            if (upStep)
-            {
-                B += 5;
-                draw_num(B);
-            }
-            if (downClick)
-            {
-                B--;
-                draw_num(B);
-            }
-            if (downStep)
-            {
-                B -= 5;
-                draw_num(B);
-            }
+	    editNumber(B);
             if (okClick)
             {
                 state_linear = LINEAR_FUNC_MENU;
@@ -1035,27 +928,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_POINT_X:
-            if (upClick)
-            {
-                x++;
-                draw_num(x);
-            }
-            if (upStep)
-            {
-                x += 5;
-                draw_num(x);
-            }
-            if (downClick)
-            {
-                x--;
-                draw_num(x);
-            }
-            if (downStep)
-            {
-                x -= 5;
-                draw_num(x);
-            }
-
+	    editNumber(x);
             if (okClick)
             {
                 timer_linear = millis();
@@ -1071,27 +944,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_POINT_Y:
-            if (upClick)
-            {
-                y++;
-                draw_num(y);
-            }
-            if (upStep)
-            {
-                y += 5;
-                draw_num(y);
-            }
-            if (downClick)
-            {
-                y--;
-                draw_num(y);
-            }
-            if (downStep)
-            {
-                y -= 5;
-                draw_num(y);
-            }
-
+	    editNumber(y);
             if (okClick)
             {
                 oled.clear();
@@ -1129,27 +982,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_CHECK_X:
-            if (upClick)
-            {
-                x_line++;
-                draw_num(x_line);
-            }
-            if (upStep)
-            {
-                x_line += 5;
-                draw_num(x_line);
-            }
-            if (downClick)
-            {
-                x_line--;
-                draw_num(x_line);
-            }
-            if (downStep)
-            {
-                x_line -= 5;
-                draw_num(x_line);
-            }
-
+	    editNumber(x_line);
             if (okClick)
             {
                 timer_linear = millis();
@@ -1165,27 +998,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_CHECK_Y:
-            if (upClick)
-            {
-                y_line++;
-                draw_num(y_line);
-            }
-            if (upStep)
-            {
-                y_line += 5;
-                draw_num(y_line);
-            }
-            if (downClick)
-            {
-                y_line--;
-                draw_num(y_line);
-            }
-            if (downStep)
-            {
-                y_line -= 5;
-                draw_num(y_line);
-            }
-
+	    editNumber(y_line);
             if (okClick)
             {
                 oled.clear();
@@ -1226,27 +1039,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_Y:
-            if (upClick)
-            {
-                y_y++;
-                draw_num(y_y);
-            }
-            if (upStep)
-            {
-                y_y += 5;
-                draw_num(y_y);
-            }
-            if (downClick)
-            {
-                y_y--;
-                draw_num(y_y);
-            }
-            if (downStep)
-            {
-                y_y -= 5;
-                draw_num(y_y);
-            }
-
+	    editNumber(y_y);
             if (okClick)
             {
                 oled.clear();
@@ -1284,27 +1077,7 @@ void loop()
             }
             break;
         case LINEAR_FUNC_INPUT_X:
-            if (upClick)
-            {
-                x_x++;
-                draw_num(x_x);
-            }
-            if (upStep)
-            {
-                x_x += 5;
-                draw_num(x_x);
-            }
-            if (downClick)
-            {
-                x_x--;
-                draw_num(x_x);
-            }
-            if (downStep)
-            {
-                x_x -= 5;
-                draw_num(x_x);
-            }
-
+	    editNumber(x_x);
             if (okClick)
             {
                 oled.clear();
@@ -1397,26 +1170,7 @@ void loop()
             break;
 
         case QUAD_FUNC_INPUT_A:
-            if (upClick)
-            {
-                a_quad++;
-                draw_num(a_quad);
-            }
-            if (upStep)
-            {
-                a_quad += 5;
-                draw_num(a_quad);
-            }
-            if (downClick)
-            {
-                a_quad--;
-                draw_num(a_quad);
-            }
-            if (downStep)
-            {
-                a_quad -= 5;
-                draw_num(a_quad);
-            }
+	    editNumber(a_quad);
             if (okClick)
             {
                 state_quad = QUAD_FUNC_WAIT_B_INPUT;
@@ -1435,26 +1189,7 @@ void loop()
             break;
 
         case QUAD_FUNC_INPUT_B:
-            if (upClick)
-            {
-                b_quad++;
-                draw_num(b_quad);
-            }
-            if (upStep)
-            {
-                b_quad += 5;
-                draw_num(b_quad);
-            }
-            if (downClick)
-            {
-                b_quad--;
-                draw_num(b_quad);
-            }
-            if (downStep)
-            {
-                b_quad -= 5;
-                draw_num(b_quad);
-            }
+	    editNumber(b_quad);
             if (okClick)
             {
                 state_quad = QUAD_FUNC_WAIT_C_INPUT;
@@ -1473,26 +1208,7 @@ void loop()
             break;
 
         case QUAD_FUNC_INPUT_C:
-            if (upClick)
-            {
-                c_quad++;
-                draw_num(c_quad);
-            }
-            if (upStep)
-            {
-                c_quad += 5;
-                draw_num(c_quad);
-            }
-            if (downClick)
-            {
-                c_quad--;
-                draw_num(c_quad);
-            }
-            if (downStep)
-            {
-                c_quad -= 5;
-                draw_num(c_quad);
-            }
+	    editNumber(c_quad);
             if (okClick)
             {
                 state_quad = QUAD_FUNC_MENU_1;
@@ -1561,26 +1277,7 @@ void loop()
             }
             break;
         case QUAD_FUNC_INPUT_VERTEX_X:
-            if (upClick)
-            {
-                quad_x++;
-                draw_num(quad_x);
-            }
-            if (upStep)
-            {
-                quad_x += 5;
-                draw_num(quad_x);
-            }
-            if (downClick)
-            {
-                quad_x--;
-                draw_num(quad_x);
-            }
-            if (downStep)
-            {
-                quad_x -= 5;
-                draw_num(quad_x);
-            }
+	    editNumber(quad_x);
             if (okClick)
             {
                 oled.clear();
@@ -1669,26 +1366,7 @@ void loop()
             }
             break;
         case QUAD_FUNC_INPUT_SIMPLE_A:
-            if (upClick)
-            {
-                a_quad_1++;
-                draw_num(a_quad_1);
-            }
-            if (upStep)
-            {
-                a_quad_1 += 5;
-                draw_num(a_quad_1);
-            }
-            if (downClick)
-            {
-                a_quad_1--;
-                draw_num(a_quad_1);
-            }
-            if (downStep)
-            {
-                a_quad_1 -= 5;
-                draw_num(a_quad_1);
-            }
+	    editNumber(a_quad_1);
             if (okClick)
             {
                 state_quad = QUAD_FUNC_MENU_2;
@@ -1814,26 +1492,7 @@ void loop()
             }
             break;
         case QUAD_FUNC_INPUT_INTERSECT_Y:
-            if (upClick)
-            {
-                quad_y++;
-                draw_num(quad_y);
-            }
-            if (upStep)
-            {
-                quad_y += 5;
-                draw_num(quad_y);
-            }
-            if (downClick)
-            {
-                quad_y--;
-                draw_num(quad_y);
-            }
-            if (downStep)
-            {
-                quad_y -= 5;
-                draw_num(quad_y);
-            }
+	    editNumber(quad_y);
             if (okClick)
             {
                 timer_quad = millis();
@@ -1883,26 +1542,7 @@ void loop()
             }
             break;
         case QUAD_FUNC_INPUT_Y:
-            if (upClick)
-            {
-                quad_y++;
-                draw_num(quad_y);
-            }
-            if (upStep)
-            {
-                quad_y += 5;
-                draw_num(quad_y);
-            }
-            if (downClick)
-            {
-                quad_y--;
-                draw_num(quad_y);
-            }
-            if (downStep)
-            {
-                quad_y -= 5;
-                draw_num(quad_y);
-            }
+	    editNumber(quad_y);
             if (okClick)
             {
                 timer_quad = millis();
@@ -1944,26 +1584,7 @@ void loop()
             }
             break;
         case QUAD_FUNC_INPUT_X:
-            if (upClick)
-            {
-                quad_x++;
-                draw_num(quad_x);
-            }
-            if (upStep)
-            {
-                quad_x += 5;
-                draw_num(quad_x);
-            }
-            if (downClick)
-            {
-                quad_x--;
-                draw_num(quad_x);
-            }
-            if (downStep)
-            {
-                quad_x -= 5;
-                draw_num(quad_x);
-            }
+	    editNumber(quad_x);
             if (okClick)
             {
                 state_quad = QUAD_FUNC_WAIT_Y_RESULT_EXIT;
