@@ -403,6 +403,30 @@ void editNumber(int &value){
 
 }
 
+void drawMenu(const char* items[], uint8_t itemCount, int8_t &cursor ){
+    oled.setScale(1);
+	if (upClick){
+    	cursor--;
+        if (cursor < 0){
+        	cursor = itemCount - 1;
+        	}
+    }
+    if (downClick){
+    	cursor++;
+        if (cursor > itemCount - 1){
+        	cursor = 0;
+        	}
+    }
+	oled.clear(); 
+    oled.home();  
+
+    for (uint8_t i = 0; i < itemCount; i++){
+    	oled.setCursor(1, i);
+        oled.print(items[i]);
+        }
+    printPointer(cursor);
+    oled.update();
+	}
 void setup()
 {
     Wire.setSDA(8);
@@ -493,34 +517,7 @@ void loop()
     {
 
     case MAIN_MENU:
-        if (upClick)
-        {
-            pointer--;
-
-            if (pointer < 0)
-            {
-                pointer = ITEMS - 1;
-            }
-        }
-        if (downClick)
-        {
-            pointer++;
-            if (pointer > ITEMS - 1)
-            {
-                pointer = 0;
-            }
-        }
-
-        oled.clear(); 
-        oled.home();  
-
-        for (uint8_t i = 0; i < ITEMS; i++)
-        {
-            oled.setCursor(1, i);
-            oled.print(menu[i]);
-        }
-        printPointer(pointer);
-        oled.update();
+		drawMenu(menu, ITEMS, pointer);
         if (okClick)
         {
             switch (pointer)
@@ -575,7 +572,7 @@ void loop()
             }
             break;
         case QUAD_EQUATION_INPUT_A:
-            editNumber(a);
+			editNumber(a);
             if (okClick)
             {
                 state = QUAD_EQUATION_WAIT_B_INPUT;
@@ -831,41 +828,12 @@ void loop()
             break;
         case LINEAR_FUNC_INPUT_B:
 	    editNumber(B);
-            if (okClick)
-            {
+            if (okClick){
                 state_linear = LINEAR_FUNC_MENU;
             }
             break;
         case LINEAR_FUNC_MENU:
-            if (upClick)
-            {
-                pointer_linear--;
-
-                if (pointer_linear < 0)
-                {
-                    pointer_linear = ITEMS_LINEAR - 1;
-                }
-            }
-            if (downClick)
-            {
-                pointer_linear++;
-                if (pointer_linear > ITEMS_LINEAR - 1)
-                {
-                    pointer_linear = 0;
-                }
-            }
-
-            oled.clear();
-            oled.setScale(1);
-            oled.home();
-
-            for (uint8_t o = 0; o < ITEMS_LINEAR; o++)
-            {
-                oled.setCursor(1, o);
-                oled.print(linear_submenu[o]);
-            }
-            printPointer(pointer_linear);
-            oled.update();
+			drawMenu(linear_submenu,ITEMS_LINEAR,pointer_linear);
             if (okClick)
             {
                 switch (pointer_linear)
@@ -1111,37 +1079,7 @@ void loop()
         {
 
         case QUAD_FUNC_MENU:
-            if (upClick)
-            {
-                pointer_quad--;
-
-                if (pointer_quad < 0)
-                {
-                    pointer_quad = ITEMS_QUAD - 1;
-                }
-            }
-            if (downClick)
-            {
-                pointer_quad++;
-
-                if (pointer_quad > ITEMS_QUAD - 1)
-                {
-                    pointer_quad = 0;
-                }
-            }
-
-            oled.clear();
-            oled.setScale(1);
-            oled.home();
-
-            for (uint8_t v = 0; v < ITEMS_QUAD; v++)
-            {
-                oled.setCursor(1, v);
-                oled.print(f_quad[v]);
-            }
-            printPointer(pointer_quad);
-            oled.update();
-
+			drawMenu(f_quad,ITEMS_QUAD,pointer_quad);
             if (okClick)
             {
                 switch (pointer_quad)
@@ -1217,36 +1155,7 @@ void loop()
             break;
 
         case QUAD_FUNC_MENU_1:
-            if (upClick)
-            {
-                pointer_quad_sub--;
-
-                if (pointer_quad_sub < 0)
-                {
-                    pointer_quad_sub = ITEMS_QUAD_1 - 1;
-                }
-            }
-            if (downClick)
-            {
-                pointer_quad_sub++;
-                if (pointer_quad_sub > ITEMS_QUAD_1 - 1)
-                {
-                    pointer_quad_sub = 0;
-                }
-            }
-
-            oled.clear();
-            oled.setScale(1);
-            oled.home();
-
-            for (uint8_t v = 0; v < ITEMS_QUAD_1; v++)
-            {
-                oled.setCursor(1, v);
-                oled.print(quad_submenu_1[v]);
-            }
-            printPointer(pointer_quad_sub);
-            oled.update();
-
+			drawMenu(quad_submenu_1,ITEMS_QUAD_1,pointer_quad_sub);
             if (okClick)
             {
                 switch (pointer_quad_sub)
@@ -1373,36 +1282,7 @@ void loop()
             }
             break;
         case QUAD_FUNC_MENU_2:
-            if (upClick)
-            {
-                pointer_quad_sub_1--;
-
-                if (pointer_quad_sub_1 < 0)
-                {
-                    pointer_quad_sub_1 = ITEMS_QUAD_2 - 1;
-                }
-            }
-            if (downClick)
-            {
-                pointer_quad_sub_1++;
-                if (pointer_quad_sub_1 > ITEMS_QUAD_2 - 1)
-                {
-                    pointer_quad_sub_1 = 0;
-                }
-            }
-
-            oled.clear();
-            oled.setScale(1);
-            oled.home();
-
-            for (uint8_t n = 0; n < ITEMS_QUAD_2; n++)
-            {
-                oled.setCursor(1, n);
-                oled.print(quad_submenu_2[n]);
-            }
-            printPointer(pointer_quad_sub_1);
-            oled.update();
-
+			drawMenu(quad_submenu_2,ITEMS_QUAD_2,pointer_quad_sub_1);
             if (okClick)
             {
                 switch (pointer_quad_sub_1)
